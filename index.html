@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestión Académica - Enrique Gil Gilbert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#e3f2fd,#ffffff);
+}
+
+/* ====== CONTENEDOR LOGIN ====== */
+.container{
+    display:flex;
+    min-height:100vh;
+    flex-wrap:wrap;
+}
+
+/* ====== IZQUIERDA ====== */
+.left{
+    flex:1;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+.left h1{ margin-bottom:20px; }
+
+.logo{
+    width:140px;
+    margin:20px auto;
+    animation: logoSpin 10s linear infinite;
+}
+
+@keyframes logoSpin{
+    from{ transform:rotateY(0deg); }
+    to{ transform:rotateY(360deg); }
+}
+
+.left p{ line-height:1.6; }
+
+.left a{
+    color:#ffeb3b;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* ===== EVALUACIONES ===== */
+.eval-box{ margin-top:30px; }
+.eval-btn{
+    background:#ffeb3b;
+    color:#0d47a1;
+    padding:10px;
+    border-radius:6px;
+    font-weight:bold;
+}
+.eval-options{ display:none; margin-top:10px; }
+.eval-options button{
+    width:100%;
+    margin:5px 0;
+    background:#1976d2;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:5px;
+}
+.eval-box:hover .eval-options{ display:block; }
+
+/* ====== LOGIN ====== */
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.box{
+    background:white;
+    width:100%;
+    max-width:360px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+.box h2{ text-align:center; }
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+
+.password{
+    position:relative;
+}
+
+.password span{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+/* ================= PANEL ================= */
+#panel{
+    display:none;
+    padding:30px;
+}
+
+.panel-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.panel-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0d47a1;
+}
+
+/* CONTENIDO */
+.panel-content{
+    display:flex;
+    gap:25px;
+}
+
+/* IZQUIERDA */
+.panel-left{
+    flex:1;
+    background:#f5f9ff;
+    border-radius:10px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+/* DERECHA */
+.panel-right{
+    flex:1.2;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+.fecha-celda{
+    font-size:12px;
+    color:#555;
+    line-height:1.3;
+}
+
+th{
+    background:#1976d2;
+    color:white;
+}
+/* links editar / eliminar */
+.link-editar{
+    color:#2e7d32; /* verde */
+    text-decoration:underline;
+    cursor:pointer;
+    margin-right:10px;
+    font-size:13px;
+}
+
+.link-eliminar{
+    color:#c62828; /* rojo */
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13px;
+}
+
+/* tabla más compacta */
+table th, table td{
+    padding:6px;
+    font-size:14px;
+}
+
+/* fila fecha */
+.fila-fecha td{
+    background:#f9f9f9;
+    font-size:12px;
+    color:#555;
+    text-align:left;
+    padding-left:15px;
+}
+
+
+/* BOTONES */
+.actions{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* notas */
+.nota-alta{
+    color:#2e7d32;       /* verde bonito */
+    background:#e8f5e9;  /* verde claro */
+    font-weight:bold;
+}
+
+.nota-baja{
+    color:#b71c1c;       /* rojo suave */
+    background:#fdecea;  /* rojo claro */
+    font-weight:bold;
+}
+
+
+.actions button{
+    width:auto;
+    padding:10px 20px;
+}
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+}
+/* ===== TARJETAS EVALUACIONES PÚBLICAS ===== */
+.card-resumen{
+    background: linear-gradient(
+        135deg,
+        #fce4ec,   /* rosado pastel */
+        #e3f2fd    /* azul pastel */
+    );
+    border-left: 6px solid #1976d2;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(13,71,161,.15);
+    text-align:center;
+    transition: transform .3s ease, box-shadow .3s ease;
+    cursor:pointer;
+
+    /* 👇 Tipografía académica */
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight:bold;
+}
+
+.card-resumen:hover{
+    transform: translateY(-6px);
+    box-shadow:0 18px 35px rgba(13,71,161,.25);
+}
+
+.card-resumen h3{
+    margin:5px 0 10px;
+    color:#0d47a1;
+    font-size:20px;
+}
+
+.card-resumen p{
+    margin:6px 0;
+    color:#333;
+    font-size:14px;
+}
+
+.card-resumen p b{
+    color:#1976d2;
+}
+
+/* Botón ver evaluación */
+.card-resumen button{
+    margin-top:12px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    transition: background .3s ease;
+}
+
+.card-resumen button:hover{
+    background:#0d47a1;
+}
+
+/* ===== CONTENEDORES ===== */
+#listaEvaluaciones{
+    background:#f5f9ff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(13,71,161,.15);
+
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight:bold;
+}
+
+#detalleEvaluacion{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(13,71,161,.2);
+    border-top:6px solid #1976d2;
+
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight:bold;
+}
+
+#tituloEspecialidad{
+    color:#0d47a1;
+    font-size:28px;
+    margin-top:10px;
+    letter-spacing:1px;
+    font-family: "Times New Roman", Georgia, serif;
+}
+
+/* ===== BOTONES ===== */
+.btn-editar{
+    background:#1e88e5;
+    color:white;
+}
+
+.btn-eliminar{
+    background:#e53935;
+    color:white;
+}
+
+.btn-volver{
+    background:#757575;
+    color:white;
+}
+
+/* ===== TABLA PÚBLICA ===== */
+#contenedorTablasPublicas table{
+    margin-top:20px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+#contenedorTablasPublicas th{
+    background:#0d47a1;
+    color:white;
+    font-size:15px;
+}
+
+#contenedorTablasPublicas td{
+    font-size:14px;
+}
+
+/* filas alternas suaves */
+#contenedorTablasPublicas tr:nth-child(even){
+    background:#f9fbff;
+}
+
+/* ===== COLORES DE NOTAS ===== */
+.nota-alta{
+    color:#2e7d32;
+    background:#e8f5e9;
+    font-weight:bold;
+}
+
+.nota-media{
+    color:#f9a825;
+    background:#fff9c4;
+    font-weight:bold;
+}
+
+.nota-baja{
+    color:#b71c1c;
+    background:#fdecea;
+    font-weight:bold;
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform: translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+.card-resumen{
+    animation: aparecer .5s ease;
+}
+/* ================= RESPONSIVE CELULARES ================= */
+@media (max-width: 768px){
+
+    /* LOGIN */
+    .container{
+        flex-direction: column;
+    }
+
+    .left, .right{
+        flex: none;
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .left h1{
+        font-size: 22px;
+    }
+
+    .left p{
+        font-size: 14px;
+    }
+
+    .logo{
+        width: 110px;
+    }
+
+    /* FORM LOGIN */
+    .box{
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    /* PANEL */
+    .panel-content{
+        flex-direction: column;
+    }
+
+    .panel-left,
+    .panel-right{
+        width: 100%;
+    }
+
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+
+    /* TABLAS */
+    table{
+        font-size: 13px;
+    }
+
+    th, td{
+        padding: 6px;
+    }
+
+    /* BOTONES */
+    .actions{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .actions button{
+        width: 100%;
+    }
+
+    /* TARJETAS EVALUACIONES */
+    .card-resumen{
+        padding: 15px;
+    }
+
+    .card-resumen h3{
+        font-size: 18px;
+    }
+
+    /* TÍTULOS */
+    #tituloEspecialidad{
+        font-size: 22px;
+    }
+}
+
+/* ================= CELULARES MUY PEQUEÑOS ================= */
+@media (max-width: 480px){
+
+    .left h1{
+        font-size: 20px;
+    }
+
+    .box h2{
+        font-size: 20px;
+    }
+
+    input, select, button{
+        font-size: 14px;
+    }
+
+    table{
+        font-size: 12px;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN (NO TOCADO) -->
+<div class="container" id="loginSection">
+
+<div class="left">
+    <h1>Unidad Educativa Fiscal<br>Enrique Gil Gilbert</h1>
+
+    <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO72NmFVy-pVPPqDtynxm2KckU7jx_giNe5g&s">
+
+    <p>
+        Institución comprometida con la formación integral,
+        el desarrollo académico y los valores que construyen
+        ciudadanos responsables para el futuro.
+    </p>
+
+    <p>
+        🎓 <strong>Graduados</strong><br>
+        <a href="https://vm.tiktok.com/ZMDYDoUFd/" target="_blank">
+            Ver video conmemorativo
+        </a>
+    </p>
+
+ <div class="eval-box">
+    <div class="eval-btn">Evaluaciones</div>
+
+    <div class="eval-options">
+        <button onclick="abrirEvaluaciones('Informática')">Informática</button>
+        <button onclick="abrirEvaluaciones('Contabilidad')">Contabilidad</button>
+        <button onclick="abrirEvaluaciones('Gestión')">Gestión Administrativa</button>
+    </div>
+</div>
+
+
+</div>
+
+<div class="right">
+    <div class="box">
+        <h2 id="formTitle">Iniciar sesión</h2>
+
+<input type="email" id="email" placeholder="Correo">
+
+<div class="password">
+    <input type="password" id="password" placeholder="Contraseña">
+<span onclick="verPass()" id="eye">👁️‍🗨️</span>
+
+</div>
+
+<button onclick="login()" id="btnLogin">Ingresar</button>
+<button onclick="mostrarRegistro()" id="btnRegister">Crear cuenta</button>
+
+
+
+    </div>
+</div>
+
+</div>
+
+<!-- EVALUACIONES PÚBLICAS -->
+<div id="evaluacionesPublicas" style="display:none; padding:30px;">
+    <div class="panel-box">
+
+        <div style="text-align:center">
+            <img class="logo"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO72NmFVy-pVPPqDtynxm2KckU7jx_giNe5g&s">
+            <h2 id="tituloEspecialidad"></h2>
+        </div>
+
+        <div class="actions">
+            <button onclick="cargarCursoPublico('1ro BGU')">1ro BGU</button>
+            <button onclick="cargarCursoPublico('2do BGU')">2do BGU</button>
+            <button onclick="cargarCursoPublico('3ro BGU')">3ro BGU</button>
+        </div>
+
+        <div id="contenedorTablasPublicas"></div>
+
+        <div class="actions">
+            <button onclick="volverInicio()" style="background:#757575">
+                Volver al inicio
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<!-- PANEL -->
+<div id="panel">
+<div class="panel-box">
+
+<h2>Panel de Notas</h2>
+
+<div class="panel-content">
+
+    <!-- FORMULARIO -->
+    <div class="panel-left">
+        <div class="form-grid">
+            <input id="tutor" placeholder="Nombre del Docente">
+            <select id="Curso" onchange="cargarCurso()">
+                <option value="">Seleccione el curso</option>
+                <option>1ro BGU</option>
+                <option>2do BGU</option>
+                <option>3ro BGU</option>
+            </select>
+			<select id="especialidad" onchange="cargarEspecialidad()">
+                <option value="">Seleccione la especialidad</option>
+                <option>Informática</option>
+                <option>Contabilidad</option>
+                <option>Gestión</option>
+            </select>
+            <input id="materia" placeholder="Materia">
+            <input id="estudiante" placeholder="Nombre del estudiante">
+            <input id="nota" type="number" placeholder="Nota (0-10)">
+        </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="panel-right">
+        <table id="tabla">
+            <tr>
+                <th>Estudiante</th>
+                <th>Nota</th>
+				<th>Opciones</th>
+				<th>Fecha</th>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<!-- BOTONES -->
+<div class="actions">
+    <button onclick="agregarNota()">Agregar</button>
+    <button onclick="exportar()">Exportar Excel</button>
+    <button onclick="window.print()">Imprimir</button>
+	<button onclick="guardarTabla()">Guardar tabla</button>
+	 <button onclick="limpiarTodo()" style="background:#757575;">
+    Limpiar tabla
+</button>
+<!-- BOTÓN -->
+<button onclick="verEvaluaciones()">Ver evaluaciones</button>
+
+<!-- VISTA CUADROS -->
+
+	    <button onclick="logout()" style="background:#c62828;">Salir</button>
+		<button onclick="borrarTodasLasTablas()" style="background:#c62828;">
+    Borrar TODAS las evaluaciones
+</button>
+
+
+</div>
+<div id="listaEvaluaciones" class="grid" style="margin-top:30px; display:none;"></div>
+
+<div id="detalleEvaluacion" style="margin-top:30px; display:none;"></div>
+</div>
+</div>
+    
+	<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAKXfEwd5d1mOeVTLuwHvnx5yOfccdHAnE",
+  authDomain: "notas-enrique-gil-gilbert.firebaseapp.com",
+  projectId: "notas-enrique-gil-gilbert",
+  storageBucket: "notas-enrique-gil-gilbert.appspot.com",
+  messagingSenderId: "620950315422",
+  appId: "1:620950315422:web:1082ebebd6d04b4438368f"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+</script>
+
+	
+<script>
+let modoRegistro = false;
+const loginSection = document.getElementById("loginSection");
+const panel = document.getElementById("panel");
+
+function verPass(){
+    const pass = document.getElementById("password");
+    const eye = document.getElementById("eye");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        eye.innerText = "👁️"; // ojo abierto
+    }else{
+        pass.type = "password";
+        eye.innerText = "👁️‍🗨️"; // ojo cerrado
+    }
+}
+function mostrarRegistro(){
+    modoRegistro = true;
+    document.getElementById("formTitle").innerText = "Crear cuenta";
+    document.getElementById("btnLogin").innerText = "Registrarse";
+    document.getElementById("btnRegister").innerText = "Volver";
+    document.getElementById("btnRegister").onclick = volverLogin;
+}
+
+function volverLogin(){
+    modoRegistro = false;
+    document.getElementById("formTitle").innerText = "Iniciar sesión";
+    document.getElementById("btnLogin").innerText = "Ingresar";
+    document.getElementById("btnRegister").innerText = "Crear cuenta";
+    document.getElementById("btnRegister").onclick = mostrarRegistro;
+}
+
+function login(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(!email || !password){
+        alert("Ingrese correo y contraseña");
+        return;
+    }
+
+    if(modoRegistro){
+        // 👉 REGISTRO
+        auth.createUserWithEmailAndPassword(email, password)
+        .then(() => {
+            alert("Cuenta creada correctamente ✅");
+            volverLogin();
+        })
+        .catch(error => {
+            if(error.code === "auth/invalid-email"){
+                alert("Correo inválido");
+            }else if(error.code === "auth/email-already-in-use"){
+                alert("Este correo ya está registrado");
+            }else if(error.code === "auth/weak-password"){
+                alert("La contraseña debe tener al menos 6 caracteres");
+            }else{
+                alert(error.message);
+            }
+        });
+
+    }else{
+        // 👉 LOGIN
+        auth.signInWithEmailAndPassword(email, password)
+        .catch(error => {
+            if(error.code === "auth/user-not-found"){
+                alert("Usuario no registrado");
+            }else if(error.code === "auth/wrong-password"){
+                alert("Contraseña incorrecta");
+            }else{
+                alert(error.message);
+            }
+        });
+    }
+}
+
+
+function agregarNota(){
+    const estudianteInput = document.getElementById("estudiante");
+    const notaInput = document.getElementById("nota");
+    const tabla = document.getElementById("tabla");
+
+    if(estudianteInput.value.trim() === ""){
+        alert("Ingrese el nombre del estudiante");
+        return;
+    }
+
+    const ahora = new Date();
+    const fecha = ahora.toLocaleDateString();
+    const hora = ahora.toLocaleTimeString();
+
+    const fila = tabla.insertRow();
+
+    /* ESTUDIANTE */
+    fila.insertCell(0).innerText = estudianteInput.value;
+
+    /* NOTA */
+    const celdaNota = fila.insertCell(1);
+
+    if(notaInput.value === ""){
+        celdaNota.innerText = "Sin nota";
+        celdaNota.style.color = "#757575";
+        celdaNota.style.background = "#f2f2f2";
+        celdaNota.style.fontStyle = "italic";
+        celdaNota.style.textAlign = "center";
+    }else{
+        const nota = Number(notaInput.value);
+        celdaNota.innerText = nota;
+
+        if(nota >= 7){
+            celdaNota.style.color = "#2e7d32";       // verde claro
+            celdaNota.style.background = "#e8f5e9";
+            celdaNota.style.fontWeight = "bold";
+        }else{
+            celdaNota.style.color = "#b71c1c";       // rojo suave
+            celdaNota.style.background = "#fdecea";
+            celdaNota.style.fontWeight = "bold";
+        }
+    }
+
+    /* OPCIONES */
+    fila.insertCell(2).innerHTML = `
+        <span class="link-editar" onclick="editar(this)">Editar</span>
+        <span class="link-eliminar" onclick="eliminar(this)">Eliminar</span>
+    `;
+
+    /* FECHA Y HORA */
+    fila.insertCell(3).innerHTML = `
+        <div style="font-size:12px; line-height:1.3; color:#555">
+            ${fecha}<br>
+            ⏰ ${hora}
+        </div>
+    `;
+
+    estudianteInput.value = "";
+    notaInput.value = "";
+}
+
+function editar(el){
+    const fila = el.closest("tr");
+
+    document.getElementById("estudiante").value = fila.cells[0].innerText;
+
+    if(fila.cells[1].innerText !== "Sin nota"){
+        document.getElementById("nota").value = fila.cells[1].innerText;
+    }else{
+        document.getElementById("nota").value = "";
+    }
+
+    fila.remove();
+}
+
+function eliminar(el){
+    el.closest("tr").remove();
+}
+
+function logout(){
+    auth.signOut().then(() => {
+        panel.style.display = "none";
+        loginSection.style.display = "flex";
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+    });
+}
+
+function exportar(){
+    const tabla = document.getElementById("tabla");
+    let csv = "Estudiante,Nota,Fecha y Hora\n";
+
+    for(let i = 1; i < tabla.rows.length; i++){
+        const estudiante = tabla.rows[i].cells[0].innerText;
+        const nota = tabla.rows[i].cells[1].innerText;
+        const fechaHora = tabla.rows[i].cells[3].innerText.replace(/\n/g, " ");
+
+        csv += `${estudiante},${nota},${fechaHora}\n`;
+    }
+
+    const a = document.createElement("a");
+    a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+    a.download = "notas.csv";
+    a.click();
+}
+function guardarTabla(){
+    const tutor = document.getElementById("tutor").value;
+    const curso = document.getElementById("Curso").value;
+    const especialidad = document.getElementById("especialidad").value;
+    const materia = document.getElementById("materia").value;
+    const tabla = document.getElementById("tabla");
+
+    if(!tutor || !curso || !especialidad || !materia || tabla.rows.length <= 1){
+        alert("Complete todos los datos y agregue estudiantes");
+        return;
+    }
+
+    let estudiantes = [];
+
+    for(let i = 1; i < tabla.rows.length; i++){
+        estudiantes.push({
+            nombre: tabla.rows[i].cells[0].innerText,
+            nota: tabla.rows[i].cells[1].innerText,
+            fecha: tabla.rows[i].cells[3].innerText
+        });
+    }
+
+    const evaluacion = {
+        tutor,
+        curso,
+        materia,
+        estudiantes,
+        fechaGuardado: new Date().toLocaleString()
+    };
+
+    let datos = JSON.parse(localStorage.getItem(especialidad)) || [];
+    datos.push(evaluacion);
+    localStorage.setItem(especialidad, JSON.stringify(datos));
+
+    alert("Tabla guardada correctamente en " + especialidad);
+
+    // 👇 EL DOCENTE decide qué hacer después
+}
+
+
+function limpiarTodo(){
+    const confirmar = confirm(
+        "¿Seguro que deseas limpiar la tabla y los datos?\n" +
+        "El nombre del docente se mantendrá."
+    );
+
+    if(!confirmar) return;
+
+    // limpiar selects e inputs (menos tutor)
+    document.getElementById("Curso").value = "";
+    document.getElementById("especialidad").value = "";
+    document.getElementById("materia").value = "";
+    document.getElementById("estudiante").value = "";
+    document.getElementById("nota").value = "";
+
+    // limpiar tabla (dejar solo encabezado)
+    const tabla = document.getElementById("tabla");
+    while(tabla.rows.length > 1){
+        tabla.deleteRow(1);
+    }
+
+    alert("Tabla lista para un nuevo curso o materia ✅");
+}
+
+
+auth.onAuthStateChanged(user => {
+    if(user){
+        loginSection.style.display = "none";
+        panel.style.display = "block";
+    }else{
+        panel.style.display = "none";
+        loginSection.style.display = "flex";
+    }
+});
+
+let especialidadActual = "";
+
+function abrirEvaluaciones(especialidad){
+    especialidadActual = especialidad;
+
+    document.getElementById("tituloEspecialidad").innerText = especialidad;
+    loginSection.style.display = "none";
+    panel.style.display = "none";
+    document.getElementById("evaluacionesPublicas").style.display = "block";
+}
+
+function volverInicio(){
+    document.getElementById("evaluacionesPublicas").style.display = "none";
+    loginSection.style.display = "flex";
+}
+
+function cargarCursoPublico(curso){
+    const contenedor = document.getElementById("contenedorTablasPublicas");
+    contenedor.innerHTML = "";
+
+    let datos = JSON.parse(localStorage.getItem(especialidadActual)) || [];
+
+    datos
+      .filter(e => e.curso === curso)
+      .forEach((e, index) => {
+        contenedor.innerHTML += `
+            <div class="box" style="margin-top:15px; cursor:pointer"
+                 onclick="verTablaPublica(${index})">
+                <strong>${e.materia}</strong><br>
+                Docente: ${e.tutor}<br>
+                <small>${e.fechaGuardado}</small>
+            </div>
+        `;
+    });
+}
+
+function verTablaPublica(index){
+    let datos = JSON.parse(localStorage.getItem(especialidadActual));
+    let eval = datos[index];
+
+    let html = `
+        <h3>${eval.materia}</h3>
+        <table>
+            <tr><th>Estudiante</th><th>Nota</th></tr>
+    `;
+
+    eval.estudiantes.forEach(e => {
+        html += `<tr><td>${e.nombre}</td><td>${e.nota}</td></tr>`;
+    });
+
+    html += `</table>`;
+
+    document.getElementById("contenedorTablasPublicas").innerHTML = html;
+}
+function borrarTodasLasTablas(){
+    const confirmar = confirm(
+        "⚠️ ATENCIÓN\n\n" +
+        "Esto eliminará TODAS las evaluaciones guardadas\n" +
+        "de Informática, Contabilidad y Gestión.\n\n" +
+        "Esta acción NO se puede deshacer.\n\n" +
+        "¿Desea continuar?"
+    );
+
+    if(!confirmar) return;
+
+    localStorage.removeItem("Informática");
+    localStorage.removeItem("Contabilidad");
+    localStorage.removeItem("Gestión");
+
+    alert("Todas las evaluaciones fueron eliminadas correctamente ✅");
+
+    limpiarTablaSinConfirmar();
+}
+function verEvaluaciones(){
+    const lista = document.getElementById("listaEvaluaciones");
+    const detalle = document.getElementById("detalleEvaluacion");
+
+    lista.style.display = "grid";
+    detalle.style.display = "none";
+    lista.innerHTML = "";
+
+    const especialidades = ["Informática","Contabilidad","Gestión"];
+
+    especialidades.forEach(esp => {
+        let datos = JSON.parse(localStorage.getItem(esp)) || [];
+
+        datos.forEach((ev, index) => {
+            lista.innerHTML += `
+                <div class="card-resumen">
+                    <h3>${ev.materia}</h3>
+                    <p><b>${ev.curso}</b></p>
+                    <p>${esp}</p>
+                    <button onclick="verDetalle('${esp}',${index})">
+                        Ver evaluación
+                    </button>
+                </div>
+            `;
+        });
+    });
+}
+
+
+function verDetalle(especialidad, index){
+    let datos = JSON.parse(localStorage.getItem(especialidad));
+    let ev = datos[index];
+
+    document.getElementById("listaEvaluaciones").style.display = "none";
+
+    const detalle = document.getElementById("detalleEvaluacion");
+    detalle.style.display = "block";
+
+    let filas = "";
+    ev.estudiantes.forEach(e => {
+        let clase =
+            e.nota !== "Sin nota" && Number(e.nota) >= 7
+            ? "nota-alta"
+            : "nota-baja";
+
+        filas += `
+            <tr>
+                <td>${e.nombre}</td>
+                <td class="${clase}">${e.nota}</td>
+            </tr>
+        `;
+    });
+
+    detalle.innerHTML = `
+        <h2>${ev.materia} – ${ev.curso}</h2>
+        <p><b>Docente:</b> ${ev.tutor}</p>
+        <p><b>Especialidad:</b> ${especialidad}</p>
+
+        <table>
+            <tr>
+                <th>Estudiante</th>
+                <th>Nota</th>
+            </tr>
+            ${filas}
+        </table>
+
+        <div class="actions">
+            <button class="btn-editar"
+                onclick="editarEvaluacion('${especialidad}',${index})">
+                Editar
+            </button>
+            <button class="btn-eliminar"
+                onclick="eliminarEvaluacion('${especialidad}',${index})">
+                Eliminar
+            </button>
+            <button class="btn-volver"
+                onclick="verEvaluaciones()">
+                Volver
+            </button>
+        </div>
+    `;
+}
+function editarEvaluacion(especialidad, index){
+    let datos = JSON.parse(localStorage.getItem(especialidad));
+    let ev = datos[index];
+
+    // Mostrar panel
+    document.getElementById("detalleEvaluacion").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+
+    // Cargar datos generales
+    document.getElementById("tutor").value = ev.tutor;
+    document.getElementById("Curso").value = ev.curso;
+    document.getElementById("especialidad").value = especialidad;
+    document.getElementById("materia").value = ev.materia;
+
+    // Limpiar tabla
+    const tabla = document.getElementById("tabla");
+    while(tabla.rows.length > 1){
+        tabla.deleteRow(1);
+    }
+
+    // Cargar estudiantes
+    ev.estudiantes.forEach(est => {
+        const fila = tabla.insertRow();
+        fila.insertCell(0).innerText = est.nombre;
+        fila.insertCell(1).innerText = est.nota;
+
+        fila.insertCell(2).innerHTML = `
+            <span class="link-editar" onclick="editar(this)">Editar</span>
+            <span class="link-eliminar" onclick="eliminar(this)">Eliminar</span>
+        `;
+
+        fila.insertCell(3).innerHTML = est.fecha;
+    });
+
+    // 🔴 eliminar la evaluación original para evitar duplicados
+    datos.splice(index, 1);
+    localStorage.setItem(especialidad, JSON.stringify(datos));
+
+    alert("Puedes editar la evaluación y volver a guardarla ✏️");
+}
+function eliminarEvaluacion(especialidad, index){
+    const confirmar = confirm("¿Deseas eliminar esta evaluación definitivamente?");
+    if(!confirmar) return;
+
+    let datos = JSON.parse(localStorage.getItem(especialidad));
+    datos.splice(index, 1);
+    localStorage.setItem(especialidad, JSON.stringify(datos));
+
+    alert("Evaluación eliminada correctamente 🗑️");
+    verEvaluaciones();
+}
+
+
+
+</script>
+
+
+
+</body>
+</html>
